@@ -1,0 +1,332 @@
+/**
+ * @file globals.css
+ * @description ไฟล์สไตล์ชีตส่วนกลางของแอปพลิเคชัน (Global Stylesheet)
+ * ทำหน้าที่กำหนดระบบสี (Design Tokens / CSS Variables), รีเซ็ตค่าเริ่มต้นของเบราว์เซอร์ (CSS Reset)
+ * และตกแต่งหน้าตาของคอมโพเนนต์หลักทั้งหมดในเว็บไซต์ เช่น แถบนำทาง ปุ่มกด การ์ดโปรไฟล์ และกล่องแจ้งเตือน
+ *
+ * @importance ความสำคัญของไฟล์นี้:
+ * 1. ศูนย์กลางระบบสีและธีม (Centralized Theme & Design Tokens): เก็บค่าสีทั้งหมดไว้ใน `:root` หากต้องการเปลี่ยนโทนสีหลักของร้านค้าในอนาคต สามารถแก้ไขได้ที่จุดเดียว
+ * 2. ควบคุมความสม่ำเสมอของ UI (Consistent Design System): กำหนดมาตรฐานระยะห่าง ฟอนต์ ขอบมน และแอนิเมชันของปุ่มและการ์ดให้เป็นไปในทิศทางเดียวกันทั้งเว็บ
+ * 3. รองรับการแสดงผลหลายขนาดหน้าจอ (Responsive Layout): ใช้ Flexbox และ CSS Grid (`auto-fit`) เพื่อให้หน้าเว็บปรับขนาดได้สวยงามทั้งบนคอมพิวเตอร์และมือถือ
+ */
+
+/* 1. ตัวแปรระบบสีหลัก (CSS Custom Properties / Design Tokens) สำหรับธีมมืด (Dark Mode) */
+:root {
+  --bg: #0b0d12;
+  /* สีพื้นหลังหลักของเว็บไซต์ */
+  --surface: #141821;
+  /* สีพื้นผิวของการ์ดและกล่องเนื้อหา */
+  --surface-hover: #1c222e;
+  /* สีพื้นผิวเมื่อนำเมาส์ไปวาง (Hover) */
+  --border: #262d3d;
+  /* สีเส้นขอบมาตรฐาน */
+  --text: #f3f4f6;
+  /* สีตัวอักษรหลัก (ขาวนวล) */
+  --muted: #9ca3af;
+  /* สีตัวอักษรรอง / คำอธิบาย (เทา) */
+  --accent: #f97316;
+  /* สีเน้นหลักของแบรนด์ (ส้ม) */
+  --accent-hover: #ea580c;
+  /* สีเน้นเมื่อนำเมาส์ไปวาง */
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  /* สีพื้นหลังกล่องแจ้งเตือนข้อผิดพลาด */
+  --danger-border: rgba(239, 68, 68, 0.4);
+  /* สีเส้นขอบกล่องแจ้งเตือนข้อผิดพลาด */
+  --danger-text: #fca5a5;
+  /* สีตัวอักษรแจ้งเตือนข้อผิดพลาด */
+}
+
+/* 2. รีเซ็ตค่าเริ่มต้นของเบราว์เซอร์ (CSS Reset) เพื่อควบคุมขนาดและระยะห่างให้ตรงกันทุกเบราว์เซอร์ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. ตั้งค่าพื้นฐานของหน้าเว็บ (สีพื้นหลัง, สีตัวอักษร, ฟอนต์ระบบ และความสูงขั้นต่ำเต็มหน้าจอ) */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* 4. ลบเส้นใต้และกำหนดสีลิงก์ให้สืบทอดจากคอมโพเนนต์แม่ */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 5. กรอบควบคุมความกว้างสูงสุดของเนื้อหาตรงกลางหน้าจอ */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   6. แถบนำทางด้านบน (Navbar & User Profile Menu)
+   ========================================================================== */
+.navbar {
+  border-bottom: 1px solid var(--border);
+  background-color: rgba(20, 24, 33, 0.85);
+  /* พื้นหลังโปร่งแสงเล็กน้อย */
+  backdrop-filter: blur(8px);
+  /* เอฟเฟกต์เบลอฉากหลัง (Glassmorphism) */
+  position: sticky;
+  /* ติดตรึงอยู่ด้านบนสุดเสมอเมื่อเลื่อนหน้าจอ */
+  top: 0;
+  z-index: 10;
+}
+
+.navbar-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* โลโก้และชื่อแบรนด์ */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+/* เมนูโปรไฟล์ผู้ใช้งานด้านขวาของ Navbar */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* รูปโปรไฟล์วงกลม และรูปสำรอง (Fallback Avatar) */
+.avatar,
+.avatar-fallback {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.user-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-name {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* ป้ายกำกับสิทธิ์ผู้ดูแลระบบ (ADMIN Badge) */
+.badge-admin {
+  background-color: rgba(249, 115, 22, 0.18);
+  color: var(--accent);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   7. ปุ่มกดรูปแบบต่างๆ (Buttons)
+   ========================================================================== */
+
+/* ปุ่มหลักสีส้ม (Primary Action) */
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+/* ปุ่มโปร่งใสมีเส้นขอบ (Secondary / Outline Action) */
+.btn-outline {
+  background-color: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--surface-hover);
+}
+
+/* ปุ่มเข้าสู่ระบบด้วย Google (พื้นหลังขาวตัดกับธีมมืดตามมาตรฐาน Google Branding) */
+.google-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: #ffffff;
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 20px;
+  border-radius: 10px;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.google-btn:hover {
+  background-color: #f3f4f6;
+}
+
+/* ==========================================================================
+   8. โครงสร้างหน้าและการ์ดแสดงผล (Layout, Cards & Info Grid)
+   ========================================================================== */
+
+/* จัดกึ่งกลางหน้าจอทั้งแนวตั้งและแนวนอน (หักความสูง Navbar 64px ออก) */
+.hero,
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 64px);
+  padding: 32px 0;
+}
+
+/* กรอบการ์ดมาตรฐาน */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+}
+
+/* การ์ดหน้า Login */
+.login-card {
+  max-width: 420px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.login-header h1 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+/* การ์ดแสดงข้อมูลโปรไฟล์หน้าแรก */
+.profile-card {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ป้ายแคปซูลแสดงสถานะด้านบนการ์ด */
+.pill {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: rgba(249, 115, 22, 0.12);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.text-muted {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* กล่องปุ่มกดสำหรับผู้เยี่ยมชมที่ยังไม่ล็อกอิน */
+.guest-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.guest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ตารางกริดแสดงข้อมูลบัญชีผู้ใช้ (ปรับจำนวนคอลัมน์อัตโนมัติตามความกว้างหน้าจอ) */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.info-item {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.info-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  word-break: break-all;
+  /* ตัดคำอัตโนมัติป้องกันข้อความยาว (เช่น อีเมล/UUID) ล้นกรอบ */
+}
+
+/* ฟอนต์แบบความกว้างตัวอักษรเท่ากัน สำหรับแสดงรหัสอ้างอิง (User ID) */
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+}
+
+/* กล่องแจ้งเตือนข้อผิดพลาด (Error Alert Banner) */
+.alert-error {
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+  font-size: 0.88rem;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: left;
+}
